@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Игра: Английские слова 8-9 класс</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Comic Sans MS', cursive;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #ffecd2, #cfd9df, #c3cfe2, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1, #fbc2eb);
+      background-size: 300% 300%;
+      animation: gradient 18s ease infinite;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 35px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 35px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    }
+    h1 {
+      font-size: 34px;
+      color: #222;
+    }
+    .word {
+      font-size: 30px;
+      margin: 35px 0;
+      color: #111;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    button {
+      padding: 18px;
+      font-size: 22px;
+      border: none;
+      border-radius: 20px;
+      background: #d4fc79;
+      color: #333;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #6a11cb;
+      color: white;
+      transform: scale(1.06);
+    }
+    .result {
+      margin-top: 35px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #333;
+    }
+    .btn-restart {
+      background: #fbc2eb;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ English Challenge</h1>
+    <p>Как переводится слово?</p>
+    <div id="game">
+      <div class="word" id="word"></div>
+      <div class="options" id="options"></div>
+      <div class="result" id="result"></div>
+      <button class="btn-restart" onclick="restart()">🔄 Повторить</button>
+    </div>
+  </div>
+
+  <script>
+    const words = [
+      { en: "opportunity", ru: "возможность" },
+      { en: "responsibility", ru: "ответственность" },
+      { en: "experience", ru: "опыт" },
+      { en: "decision", ru: "решение" },
+      { en: "advice", ru: "совет" },
+      { en: "achievement", ru: "достижение" },
+      { en: "competition", ru: "соревнование" },
+      { en: "education", ru: "образование" },
+      { en: "government", ru: "правительство" },
+      { en: "society", ru: "общество" },
+      { en: "technology", ru: "технология" },
+      { en: "invention", ru: "изобретение" },
+      { en: "discovery", ru: "открытие" },
+      { en: "medicine", ru: "лекарство" },
+      { en: "treatment", ru: "лечение" },
+      { en: "behavior", ru: "поведение" },
+      { en: "attitude", ru: "отношение" },
+      { en: "environmental", ru: "экологический" },
+      { en: "global", ru: "глобальный" },
+      { en: "peace", ru: "мир" }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let shuffledWords = [];
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function startGame() {
+      shuffledWords = shuffle([...words]);
+      currentIndex = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = shuffledWords[currentIndex];
+      document.getElementById("word").textContent = q.en;
+      const options = [q.ru];
+      while (options.length < 4) {
+        const random = words[Math.floor(Math.random() * words.length)].ru;
+        if (!options.includes(random)) options.push(random);
+      }
+      const shuffledOptions = shuffle(options);
+      const optionsEl = document.getElementById("options");
+      optionsEl.innerHTML = "";
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt === q.ru);
+        optionsEl.appendChild(btn);
+      });
+      document.getElementById("result").textContent = "";
+    }
+
+    function checkAnswer(isCorrect) {
+      if (isCorrect) score++;
+      currentIndex++;
+      if (currentIndex < shuffledWords.length) {
+        setTimeout(showQuestion, 800);
+      } else {
+        document.getElementById("result").textContent = `Ты справился! Результат: ${score}/${words.length}`;
+      }
+    }
+
+    function restart() {
+      startGame();
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
